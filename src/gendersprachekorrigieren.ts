@@ -533,6 +533,22 @@ export class BeGone {
 
     private entfernePartizip(s: string): string {
         if (/(ier|arbeit|orsch|fahr|verdien|nehm|es)ende|Interessierte/.test(s)) {
+            s = s.replace(/der Demonstrierende\b/g, () => {
+                this.replacementsp++;
+                return "der Demonstrant";
+            });
+            s = s.replace(/Demonstrierende(r|n?)?/g, () => {
+                this.replacementsp++;
+                return "Demonstranten";
+            });
+            s = s.replace(/der Protestierende\b/g, () => {
+                this.replacementsp++;
+                return "der Demonstrant";
+            });
+            s = s.replace(/Protestierende(r|n?)?/g, () => {
+                this.replacementsp++;
+                return "Demonstranten";
+            });
             s = s.replace(/der Studierende\b/g, () => {
                 this.replacementsp++;
                 return "der Student";
